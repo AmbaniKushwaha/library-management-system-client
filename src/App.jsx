@@ -6,6 +6,9 @@ import Signup from './pages/Signup'
 import ProtectedRoutes from './shared/ProtectedRoutes'
 import AdminLayout from './admin/AdminLayout'
 import AdminDashboardPage from './admin/AdminDashboardPage'
+import AdminBookPage from './admin/AdminBookPage'
+import AdminUsersPage from './admin/AdminUsersPage'
+import AdminFinesPage from './admin/AdminFinesPage'
 
 const App = () => {
   return (
@@ -18,7 +21,10 @@ const App = () => {
       <Route element={<ProtectedRoutes allowedRole="admin"/>}>
       <Route path='/admin' element={<AdminLayout/>}>
       <Route index element={<Navigate to="/admin/dashboard" replace/>}/>
-      <Route path="/admin/dashboard" element={<AdminDashboardPage/>}/>
+      <Route path="dashboard" element={<AdminDashboardPage/>}/>
+      <Route path="books" element={<AdminBookPage/>}/>
+      <Route path="users" element={<AdminUsersPage/>}/>
+      <Route path="fines" element={<AdminFinesPage/>}/>
       </Route>
       </Route>
     </Routes>
